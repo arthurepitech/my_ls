@@ -1,0 +1,13 @@
+total 8
+-rw-r--r-- 1 bob   ops   13 Jun 15 10:00 target.txt
+drwxr-xr-x 2 bob   ops   60 Jun 15 09:00 subdir
+lrwxrwxrwx 1 bob   ops   10 Jun 15 08:00 to_target -> target.txt
+lrwxrwxrwx 1 bob   ops    6 Jun 15 07:00 to_subdir -> subdir
+lrwxrwxrwx 1 bob   ops    7 Jun 15 06:00 to_subdir_slash -> subdir/
+lrwxrwxrwx 1 bob   ops   11 Jun 15 05:00 broken -> missing.txt
+lrwxrwxrwx 1 bob   ops    4 Jun 15 04:00 loop -> loop
+lrwxrwxrwx 1 bob   ops    9 Jun 15 03:00 chain -> to_target
+lrwxrwxrwx 1 bob   ops   25 Jun 15 02:00 absolute -> /samples/links/target.txt
+lrwxrwxrwx 1 bob   ops    2 Jun 15 01:00 to_parent -> ..
+lrwxrwxrwx 1 bob   ops  147 Jun 15 00:00 long_target -> deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/deeply/nested/missing
+lrwxrwxrwx 1 alice devs  10 May 11  2022 owned_link -> target.txt

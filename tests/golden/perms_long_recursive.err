@@ -1,0 +1,2 @@
+ls: cannot open directory './locked': Permission denied
+ls: cannot access './no_search/inside.txt': Permission denied

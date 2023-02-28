@@ -1,0 +1,18 @@
+total 112K
+-rw-r--r-- 1 bob ops    0 Jun 15 11:59 size_0
+-rw-r--r-- 1 bob ops    1 Jun 15 11:58 size_1
+-rw-r--r-- 1 bob ops 1000 Jun 15 11:56 size_1000
+-rw-r--r-- 1 bob ops 1023 Jun 15 11:33 size_1023
+-rw-r--r-- 1 bob ops  10K Jun 15 07:30 size_10239
+-rw-r--r-- 1 bob ops 1.0K Jun 15 11:32 size_1024
+-rw-r--r-- 1 bob ops  10K Jun 15 07:29 size_10240
+-rw-r--r-- 1 bob ops 1.1K Jun 15 11:31 size_1025
+-rw-r--r-- 1 bob ops 999M Jun 15 04:18 size_1047527424
+-rw-r--r-- 1 bob ops 1.0M Jun 14 23:50 size_1048576
+-rw-r--r-- 1 bob ops 1.1M Jun 14 23:49 size_1048577
+-rw-r--r-- 1 bob ops 1.0T Jun 15 11:19 size_1099511627776
+-rw-r--r-- 1 bob ops 1.5P Jun 15 01:36 size_1688849860263936
+-rw-r--r-- 1 bob ops 5.0G Jun 15 00:10 size_5368709120
+-rw-r--r-- 1 bob ops  64K Jun 14 23:48 size_65536
+-rw-r--r-- 1 bob ops 8.0P Jun 15 00:56 size_9007199254740991
+-rw-r--r-- 1 bob ops  999 Jun 15 11:57 size_999

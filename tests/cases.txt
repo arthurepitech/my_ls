@@ -1,0 +1,167 @@
+# name|tree|environment|arguments
+# Each case runs in /samples/<tree> as user bob, with LC_ALL=C, TZ=UTC and the clock
+# frozen at 2023-06-15 12:00:00 UTC. Arguments are shell words; the environment is a list
+# of words: VAR=value, "bonus" to run bonus/my_ls instead of my_ls, "tty" to run my_ls on a
+# terminal, where it still prints one entry per line (the subject cannot tell a terminal:
+# columns are a bonus), so the case expects what GNU ls prints when piped.
+# Otherwise output goes to a pipe: one name per line unless an option says otherwise.
+basics_plain|basics||
+basics_all|basics||-a
+basics_almost_all|basics|bonus|-A
+basics_reverse|basics||-r
+basics_reverse_all|basics||-ar
+basics_one_per_line|basics|bonus|-1
+basics_long|basics||-l
+basics_long_all|basics||-la
+basics_long_almost_all_reverse|basics|bonus|-lAr
+basics_directory|basics||-d
+basics_directory_operands|basics||-d src docs empty README.md
+basics_long_directory|basics||-ld src docs empty README.md
+basics_recursive|basics||-R
+basics_recursive_all|basics||-Ra
+basics_long_recursive|basics||-lR
+basics_lRart|basics||-lRart
+basics_directory_recursive|basics||-dR src
+basics_commas|basics|bonus|-m
+basics_commas_all|basics|bonus|-ma
+basics_commas_width_30|basics|bonus|-m -w 30
+basics_columns|basics|bonus|-C
+basics_columns_all|basics|bonus|-Ca
+basics_columns_width_40|basics|bonus|-C -w 40
+basics_columns_width_0|basics|bonus|-C -w 0
+basics_columns_no_tabs|basics|bonus|-C -T 0
+basics_columns_tab_4|basics|bonus|-C -T 4 -w 60
+basics_columns_bad_width|basics|bonus|-C -w wide
+basics_columns_bad_tab|basics|bonus|-C -T -1
+basics_columns_hex_width|basics|bonus|-C -w 0x28
+basics_operands_mixed|basics||README.md src main.c docs
+basics_operands_missing|basics||missing src README.md also_missing
+basics_operand_missing_only|basics||missing
+basics_missing_and_one_dir|basics||missing src
+basics_operand_file|basics||README.md
+basics_operand_dir_slash|basics||src/
+basics_recursive_slash|basics||-R src/
+basics_recursive_two_operands|basics||-R docs src
+basics_double_dash|basics||-- -dash-file
+basics_dash_operand|basics||-
+basics_empty_operand|basics||''
+basics_options_after_operands|basics||src -l
+basics_duplicate_operands|basics||README.md README.md
+basics_dot_operand|basics||-l .
+basics_not_a_directory|basics||README.md/
+basics_parent|basics||-a ..
+basics_long_files_and_dir|basics||-l README.md src
+basics_long_hidden_operand|basics||-l .hidden .config
+basics_empty_dir|basics||empty
+basics_long_empty_dir|basics||-l empty
+basics_utf8_operand|basics||-l éclair.txt 'file with spaces.txt'
+times_long|times||-l
+times_sort_time|times||-t
+times_sort_time_reverse|times||-rt
+times_long_time|times||-lt
+times_long_time_reverse|times||-ltr
+times_long_all_time|times||-lat
+times_ties_operands|times||-lt tie_c tie_a tie_b
+times_ties_reverse|times||-rt tie_c tie_a tie_b
+times_nanoseconds|times||-t ns_a_early ns_b_late
+times_six_months|times||-l six_months six_months_minus_1s now_exactly future_1s
+times_paris|times|TZ=Europe/Paris|-l
+times_new_york|times|TZ=America/New_York|-lt
+perms_long|perms||-l
+perms_long_all|perms||-la
+perms_long_time|perms||-lt
+perms_plain|perms||
+perms_locked|perms||locked
+perms_long_locked|perms||-l locked
+perms_directory_locked|perms||-ld locked no_search
+perms_no_search|perms||no_search
+perms_long_no_search|perms||-l no_search
+perms_recursive|perms||-R
+perms_long_recursive|perms||-lR
+perms_locked_and_files|perms||locked plain sticky_dir
+perms_devices|perms||-l null_device disk_device wide_device fifo plain
+perms_human|perms|bonus|-lh
+links_plain|links||
+links_long|links||-l
+links_long_all|links||-la
+links_to_dir|links||to_subdir
+links_long_to_dir|links||-l to_subdir
+links_directory_to_dir|links||-d to_subdir
+links_long_to_dir_slash|links||-l to_subdir/
+links_broken|links||broken
+links_long_broken|links||-l broken
+links_loop|links||loop
+links_long_loop|links||-l loop
+links_recursive|links||-R
+links_long_recursive|links||-lR
+links_operands_mixed|links||to_subdir broken target.txt subdir to_parent
+links_long_time|links||-lt
+links_chain|links||-l chain to_target absolute
+links_dangling_dir|links||to_subdir_slash/ broken/
+sizes_long|sizes||-l
+sizes_human|sizes|bonus|-lh
+sizes_human_reverse|sizes|bonus|-lhr
+sizes_human_only|sizes|bonus|-h
+sizes_human_long_option|sizes|bonus|--human-readable -l
+names_plain|names||
+names_long|names||-l
+names_all|names||-a
+names_columns|names|bonus|-C
+names_commas|names|bonus|-m
+names_recursive|names||-R
+names_quoted_errors|names||"no such" "isn't" 'a$b' '#first' 'mid#' '{' 'x{y}' '@at_missing' 'q?' 'back\missing'
+names_operand_quote|names||-l "it's" 'two  spaces' 'star*'
+deep_recursive|deep||-R
+deep_recursive_all|deep||-Ra
+deep_recursive_almost_all|deep|bonus|-RA
+deep_long_recursive|deep||-lR
+deep_recursive_reverse|deep||-Rr
+deep_recursive_time|deep||-Rt
+deep_recursive_operands|deep||-R a z/ m
+deep_recursive_dot|deep||-R .
+deep_recursive_commas|deep|bonus|-Rm
+deep_recursive_columns|deep|bonus|-RC -w 20
+many_plain|many||
+many_reverse|many||-r
+many_columns|many|bonus|-C
+many_columns_120|many|bonus|-C -w 120
+many_columns_reverse_time|many|bonus|-Crt
+many_commas|many|bonus|-m
+many_long_time|many||-lt
+empty_plain|empty||
+empty_long|empty||-l
+empty_all|empty||-a
+empty_recursive|empty||-R
+option_invalid|basics||-z
+option_invalid_in_cluster|basics||-lz
+option_invalid_after_operand|basics||src -y
+option_unrecognized|basics||--colour-me
+option_unrecognized_value|basics||--foo=bar
+option_ambiguous|basics||--re
+option_ambiguous_value|basics||--h=3
+option_no_argument|basics||--all=yes
+option_abbreviated_no_argument|basics||--rec=x
+option_long_all|basics||--all
+option_long_abbreviations|basics||--recur --reve --direc
+option_long_almost_all|basics|bonus|--almost-all
+option_format_long_then_commas|basics|bonus|-lm
+option_format_commas_then_long|basics|bonus|-ml
+option_format_long_then_one|basics|bonus|-l1
+option_format_one_then_long|basics|bonus|-1l
+option_format_columns_then_one|basics|bonus|-C1 -w 40
+option_all_then_almost|basics|bonus|-aA
+option_almost_then_all|basics|bonus|-Aa
+option_repeated|basics||-r -r -lll
+tty_plain|basics|tty|
+tty_long|basics|tty|-l
+subject_long_time|basics||-l -t
+subject_lRt|basics||-lRt
+subject_lt_R_t|basics||-lt -R -t
+subject_long_reverse_files|basics||-l -r README.md main.c
+subject_long_two_dirs|basics||-l src docs
+bonus_no_owner|basics|bonus|-g
+bonus_no_owner_long_names|perms|bonus|-gl
+bonus_width_missing|basics|bonus|-C -w
+bonus_width_long_option|many|bonus|--width=50 -C
+bonus_width_attached|many|bonus|-Cw30
+bonus_tabsize_long_option|basics|bonus|--tabsize=2 -C

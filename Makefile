@@ -1,60 +1,80 @@
 ##
-## EPITECH PROJECT, 2022
-## C Pool
+## EPITECH PROJECT, 2023
+## my_ls
 ## File description:
-## Makefile
+## Builds my_ls (and bonus/my_ls), runs the tests, builds the web demo
 ##
 
-NAME	=	my_ls
+CC			?=	cc
+CFLAGS		+=	-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wformat=2 -O2
+CPPFLAGS	+=	-D_DEFAULT_SOURCE -Iinclude
 
-SRC		+=	src/main.c				\
-			src/print_help.c 		\
-			src/get_info.c 			\
-			src/check_if_exist.c	\
-			src/my_get_chmod.c 		\
-			src/my_ls_basic.c 		\
-			src/my_ls_a.c 			\
-			src/my_ls_d.c 			\
-			src/my_ls_r.c 			\
-			src/my_ls_l.c 			\
-			src/my_ls_m.c 			\
-			src/get_total.c			\
-			src/get_date.c			\
-			src/my_strcat_path.c	\
-			src/print_ls.c			\
+include sources.mk
 
+SRC			=	$(CORE_SRC) src/variant.c
 
-OBJ		+=	$(SRC:.c=.o)
+NAME		=	my_ls
+UNIT_TESTS	=	unit_tests
+SANITIZE	=	-fsanitize=address,undefined -fno-sanitize-recover=all \
+				-fno-omit-frame-pointer -g
+STRICT		=	-std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wformat=2 -Werror
 
-all: 	$(NAME)
+all: $(NAME)
 
-$(NAME): $(OBJ)
-	@@$(MAKE) -C ./lib/my/
-	cc -o $(NAME) $(OBJ) -I./include -lmy -L./lib
+$(NAME): $(SRC) src/main.c
+	$(CC) $(CFLAGS) $(NO_LIBC_CALLS) $(CPPFLAGS) -o $@ $^
 
-%.o: %.c
-	@@cc -g3 -W -Wall -Wextra -o $@ -c $<
+bonus:
+	$(MAKE) -C bonus
 
-unit_tests: fclean all
-	cc tests/*.c -o unit_tests -I./include -L./ -lmy --coverage -lcriterion
+$(UNIT_TESTS): $(SRC) bonus/human.c bonus/columns.c bonus/read_count.c \
+	$(wildcard tests/unit/*.c)
+	$(CC) $(CFLAGS) $(CPPFLAGS) -Ibonus --coverage -o $@ $^ -lcriterion
 
-run_tests: unit_tests
-	./unit_tests
+unit: $(UNIT_TESTS)
+	./$(UNIT_TESTS)
+
+# The next three need GNU ls 9.1, root (to set owners) and a tmpfs: they run
+# in the test image, through tests/docker.sh.
+golden:
+	sh tests/docker.sh 'make -s re bonus_re CFLAGS="$(STRICT) -O2" \
+		&& sh tests/run_golden.sh ./$(NAME) bonus/$(NAME)'
+
+sanitize:
+	sh tests/docker.sh 'make -s re bonus_re CFLAGS="$(STRICT) -O1 $(SANITIZE)" \
+		&& sh tests/run_golden.sh ./$(NAME) bonus/$(NAME) \
+		&& sh tests/fuzz/fuzz_options.sh ./$(NAME) bonus/$(NAME) 3000'
+
+memcheck:
+	sh tests/docker.sh 'make -s re bonus_re CFLAGS="$(STRICT) -O0 -g" \
+		&& sh tests/run_golden.sh --valgrind ./$(NAME) bonus/$(NAME)'
+
+# The functions the binaries import, against subject/allowed-functions.txt:
+# built in the pinned image of the tests, with these Makefiles and flags.
+IMAGE		=	$(shell sed -n 's/^FROM //p' tests/env/Dockerfile)
+COMMIT		?=	$(shell git rev-parse HEAD 2>/dev/null)
+
+functions:
+	sh tests/docker.sh --write 'IMAGE="$(IMAGE)" COMMIT="$(COMMIT)" \
+		sh ci/check-functions.sh functions.json'
+
+bonus_re:
+	$(MAKE) -C bonus re
+
+tests_run: unit functions golden sanitize memcheck
+
+web:
+	$(MAKE) -C web
 
 clean:
-	@@$(shell find . -name "*.o" -delete)
-	@@$(shell find . -name "*~" -delete)
-	@@$(shell find . -name "\#*\#" -delete)
-	@@$(shell find . -name "vgcore.*" -delete)
-	@@$(shell find . -name "*.gc*" -delete)
-	@@$(shell find . -name "unit_tests" -delete)
-	@@$(MAKE) clean -C lib/my/
+	rm -f *.gcda *.gcno
+	$(MAKE) -C bonus clean
 
 fclean: clean
-	@@rm -f $(NAME)
-	$(MAKE) fclean -C lib/my/
+	rm -f $(NAME) $(UNIT_TESTS) functions.json
+	$(MAKE) -C bonus fclean
 
-re: fclean all clean
-	$(MAKE) re -C lib/my/
+re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus bonus_re unit golden sanitize memcheck functions tests_run \
+	web clean fclean re

@@ -1,0 +1,43 @@
+.:
+total 4
+drwxr-xr-x 3 bob ops 80 Jun 15 09:00 a
+drwxr-xr-x 3 bob ops 60 Jun 15 11:30 m
+-rw-r--r-- 1 bob ops 10 Jun 15 10:00 top.txt
+drwxr-xr-x 2 bob ops 40 Jun 15 11:50 z
+
+./a:
+total 4
+drwxr-xr-x 3 bob ops 80 Jun 15 07:00 b
+-rw-r--r-- 1 bob ops 11 Jun 15 08:00 z.txt
+
+./a/b:
+total 4
+drwxr-xr-x 4 bob ops 80 Jun 15 05:00 c
+-rw-r--r-- 1 bob ops 12 Jun 15 06:00 sibling.txt
+
+./a/b/c:
+total 0
+drwxr-xr-x 3 bob ops 60 Jun 15 03:00 d
+drwxr-xr-x 2 bob ops 40 Jun 15 04:00 empty
+
+./a/b/c/d:
+total 0
+drwxr-xr-x 2 bob ops 60 Jun 15 02:00 e
+
+./a/b/c/d/e:
+total 4
+-rw-r--r-- 1 bob ops 13 Jun 15 01:00 leaf.txt
+
+./a/b/c/empty:
+total 0
+
+./m:
+total 0
+drwxr-xr-x 2 bob ops 60 Jun 15 11:20 n
+
+./m/n:
+total 4
+-rw-r--r-- 1 bob ops 14 Jun 15 11:10 o.txt
+
+./z:
+total 0

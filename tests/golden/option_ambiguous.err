@@ -1,0 +1,2 @@
+ls: option '--re' is ambiguous; possibilities: '--reverse' '--recursive'
+Try 'ls --help' for more information.

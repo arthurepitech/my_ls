@@ -1,0 +1,8 @@
+my_ls
+unit_tests
+*.o
+*.gcda
+*.gcno
+*.gcov
+.DS_Store
+functions.json

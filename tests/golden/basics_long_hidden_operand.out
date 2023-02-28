@@ -1,0 +1,5 @@
+-rw-r--r-- 1 bob ops 64 May 26 12:00 .hidden
+
+.config:
+total 4
+-rw------- 1 bob ops 48 May 27 12:00 settings.json

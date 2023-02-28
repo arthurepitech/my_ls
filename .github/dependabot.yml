@@ -1,0 +1,34 @@
+# A 7 day cooldown: a freshly published version (the usual window of a compromised release) is
+# never adopted the day it comes out.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      web:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: monthly
+  # The reference environment of the tests (GNU ls 9.1): a new digest must pass every case.
+  - package-ecosystem: docker
+    directory: /tests/env
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: monthly
+  # The Emscripten image of make wasm: the web build stops until web/third-party/components.json
+  # gives the versions a new image ships (see web/README.md).
+  - package-ecosystem: docker
+    directory: /web/emsdk
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: monthly

@@ -1,0 +1,23 @@
+# The only functions the subject of my_ls (B-PSU-100, edition 2.4) allows, one per line.
+# ci/check-functions.sh fails if a delivered binary imports anything else.
+opendir
+readdir
+closedir
+stat
+lstat
+write
+getpwuid
+getgrgid
+time
+ctime
+readlink
+va_start
+va_arg
+va_end
+malloc
+free
+perror
+strerror
+exit
+# errno may be read, since perror and strerror report it; glibc gives it through this.
+__errno_location

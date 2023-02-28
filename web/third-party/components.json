@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Emscripten runtime",
+    "part": "The JavaScript glue of my_ls and bonus/my_ls, and Emscripten's system libraries in their WebAssembly",
+    "version": "7.0.1",
+    "licence": "MIT",
+    "url": "https://github.com/emscripten-core/emscripten",
+    "text": "emscripten.txt",
+    "shippedWith": "src/wasm/",
+    "pinnedIn": { "file": "emsdk/Dockerfile", "pattern": "emscripten/emsdk:([0-9.]+)@" }
+  },
+  {
+    "name": "musl libc",
+    "part": "The C library compiled into the WebAssembly, as modified by Emscripten 7.0.1",
+    "version": "1.2.6",
+    "licence": "MIT",
+    "url": "https://musl.libc.org",
+    "text": "musl.txt",
+    "shippedWith": "src/wasm/"
+  },
+  {
+    "name": "compiler-rt builtins",
+    "part": "LLVM's low-level arithmetic routines, compiled into the WebAssembly by Emscripten 7.0.1",
+    "version": "LLVM 24.0.0git",
+    "licence": "Apache-2.0 WITH LLVM-exception",
+    "url": "https://github.com/llvm/llvm-project",
+    "text": null,
+    "note": "The LLVM exception lifts the notice requirements for code compiled into a program.",
+    "shippedWith": "src/wasm/"
+  },
+  {
+    "name": "dlmalloc",
+    "part": "The memory allocator compiled into the WebAssembly by Emscripten 7.0.1",
+    "version": "2.8.6",
+    "licence": "CC0-1.0",
+    "url": "https://gee.cs.oswego.edu/dl/html/malloc.html",
+    "text": null,
+    "note": "Released to the public domain: no notice is required.",
+    "shippedWith": "src/wasm/"
+  }
+]

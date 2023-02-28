@@ -1,0 +1,10 @@
+ls: cannot access 'no such': No such file or directory
+ls: cannot access "isn't": No such file or directory
+ls: cannot access 'a$b': No such file or directory
+ls: cannot access '#first': No such file or directory
+ls: cannot access 'mid#': No such file or directory
+ls: cannot access '{': No such file or directory
+ls: cannot access 'x{y}': No such file or directory
+ls: cannot access '@at_missing': No such file or directory
+ls: cannot access 'q?': No such file or directory
+ls: cannot access 'back\missing': No such file or directory

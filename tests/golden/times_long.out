@@ -1,0 +1,17 @@
+total 64
+-rw-r--r-- 1 bob ops  8 Jul 20  1969 before_1970
+-rw-r--r-- 1 bob ops  7 Jan  1  1970 epoch
+-rw-r--r-- 1 bob ops 10 Jun 15  2023 future_1s
+-rw-r--r-- 1 bob ops 11 Jan  1  2030 future_2030
+-rw-r--r-- 1 bob ops  1 Jun 15 11:00 hour_ago
+-rw-r--r-- 1 bob ops  3 May 16 12:00 last_month
+-rw-r--r-- 1 bob ops  9 Jun 15  2023 now_exactly
+-rw-r--r-- 1 bob ops 15 Jun 15 10:30 ns_a_early
+-rw-r--r-- 1 bob ops 16 Jun 15 10:30 ns_b_late
+-rw-r--r-- 1 bob ops  6 Mar 14  2019 old_2019
+-rw-r--r-- 1 bob ops  5 Dec 14  2022 six_months
+-rw-r--r-- 1 bob ops  4 Dec 14 21:05 six_months_minus_1s
+-rw-r--r-- 1 bob ops 13 Jun 15 10:00 tie_a
+-rw-r--r-- 1 bob ops 12 Jun 15 10:00 tie_b
+-rw-r--r-- 1 bob ops 14 Jun 15 10:00 tie_c
+-rw-r--r-- 1 bob ops  2 Jun 14 12:00 yesterday
