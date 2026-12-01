@@ -1,0 +1,21 @@
+total 72
+-rw-r--r-- 1 bob ops    12 Jun 15 10:00 éclair.txt
+-rw-r--r-- 1 bob ops    91 Jun 15 04:00 zeta.txt
+drwxr-xr-x 3 bob ops   100 Jun 14 06:00 src
+-rw------- 1 bob ops     0 Jun 15 02:00 notes.txt
+-rw-r--r-- 1 bob ops  3120 Jun 14 11:00 main.o
+-rw-r--r-- 1 bob ops  2048 Jun 14 10:00 main.c
+-rw-r--r-- 1 bob ops    33 Jun 15 09:00 file with spaces.txt
+drwxr-xr-x 2 bob ops    40 Jun 13 10:00 empty
+drwxr-xr-x 2 bob ops    80 Jun 13 20:00 docs
+-rwxr-xr-x 1 bob ops 16384 Jun 14 13:00 a.out
+-rw------- 1 bob ops    77 Jun 15 07:00 _private
+-rw-r--r-- 1 bob ops    90 Jun 15 03:00 Zeta.txt
+-rw-r--r-- 1 bob ops  1200 Jun 13 12:00 README.md
+-rw-r--r-- 1 bob ops   412 Jun 13 11:00 Makefile
+-rw-r--r-- 1 bob ops     9 Jun 15 06:00 9-nine.txt
+-rw-r--r-- 1 bob ops    10 Jun 15 05:00 10-ten.txt
+-rw-r--r-- 1 bob ops   220 May 25 12:00 .profile
+-rw-r--r-- 1 bob ops    64 May 26 12:00 .hidden
+drwx------ 2 bob ops    60 May 27 12:00 .config
+-rw-r--r-- 1 bob ops     5 Jun 15 08:00 -dash-file

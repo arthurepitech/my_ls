@@ -1,0 +1,23 @@
+total 80
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 #hash
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 -dash
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 @at
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 UPPER
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 _under
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 back\slash
+drwxr-xr-x 2 bob ops 60 Jun 15 09:00 colon:dir
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 dollar$sign
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 it's
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 lower
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 new
+line
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 question?
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 quote"double
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 semi;colon
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 star*
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 tab	name
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 two  spaces
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 ~tilde
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 ünïcödé
+-rw-r--r-- 1 bob ops  3 Jun 15 10:00 日本語.txt

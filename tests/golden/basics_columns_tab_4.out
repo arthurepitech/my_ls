@@ -1,0 +1,5 @@
+-dash-file	Zeta.txt  file with spaces.txt	zeta.txt
+10-ten.txt	_private  main.c				éclair.txt
+9-nine.txt	a.out	  main.o
+Makefile	docs	  notes.txt
+README.md	empty	  src

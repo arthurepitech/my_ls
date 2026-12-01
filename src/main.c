@@ -1,42 +1,47 @@
 /*
-** EPITECH PROJECT, 2022
+** EPITECH PROJECT, 2023
 ** my_ls
 ** File description:
-** main
+** my_ls entry point
 */
 
-#include "../include/my_ls.h"
-#include <stddef.h>
-#include <dirent.h>
-#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include "my_ls.h"
 
-void init_strucuture(my_info_t *info, int ac)
+/* Like close_stdout of gnulib: a full disk must not go unnoticed. */
+static bool output_failed(void)
 {
-    info->path = malloc(sizeof(char *) * ac);
-    info->path[0] = ".";
-    info->ac = ac;
-    info->flag.h = 0;
-    info->flag.a = 0;
-    info->flag.d = 0;
-    info->flag.l = 0;
-    info->flag.r = 0;
-    info->flag.m = 0;
-    info->nb_path = 0;
-    info->printed = false;
-    info->nb_flag = 0;
-    info->date_l = malloc(sizeof(char) * 36);
-    info->month_l = malloc(sizeof(char) * 8);
+    int error = 0;
+    message_t message = {NULL, 0, 0};
+
+    if (out_close(&error))
+        return false;
+    message_add(&message, PROGRAM_NAME ": write error: ");
+    message_add(&message, strerror(error));
+    message_add_char(&message, '\n');
+    message_send(&message);
+    return true;
 }
 
-int main(int ac, char **av)
+int main(int argc, char **argv)
 {
-    my_info_t *info = malloc(sizeof(my_info_t));
-    init_strucuture(info, ac);
-    if (ac == 1)
-        my_ls_basic(".");
-    else
-        get_params(ac, av, info);
-    free(info);
-    return 0;
+    ls_arguments_t args;
+    ls_status_t status = STATUS_OK;
+
+    switch (parse_arguments(argc, argv, &args)) {
+    case PARSE_ERROR:
+        status = STATUS_SERIOUS;
+        break;
+    case PARSE_HELP:
+        print_help();
+        break;
+    default:
+        status = list_operands(&args.options, args.operands,
+            args.operand_count);
+    }
+    free(args.operands);
+    if (output_failed())
+        status = STATUS_SERIOUS;
+    return status == STATUS_OK ? 0 : EXIT_ERROR;
 }

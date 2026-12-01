@@ -1,0 +1,12 @@
+docs:
+faq.txt
+guide.txt
+
+src:
+app.c
+app.h
+lib
+
+src/lib:
+list.c
+list.h

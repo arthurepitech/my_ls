@@ -1,0 +1,2 @@
+ls: cannot access 'missing': No such file or directory
+ls: cannot access 'also_missing': No such file or directory

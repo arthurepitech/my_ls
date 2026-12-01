@@ -1,0 +1,4 @@
+-dash-file  .hidden	Makefile   a.out		 main.c     zeta.txt
+.	    .profile	README.md  docs			 main.o     éclair.txt
+..	    10-ten.txt	Zeta.txt   empty		 notes.txt
+.config     9-nine.txt	_private   file with spaces.txt  src

@@ -1,0 +1,10 @@
+docs:
+total 12
+-rw-r--r-- 1 bob ops  900 Jun 13 18:00 faq.txt
+-rw-r--r-- 1 bob ops 7000 Jun 13 19:00 guide.txt
+
+src:
+total 12
+-rw-r--r-- 1 bob ops 4321 Jun 14 05:00 app.c
+-rw-r--r-- 1 bob ops  256 Jun 14 04:00 app.h
+drwxr-xr-x 2 bob ops   80 Jun 14 03:00 lib

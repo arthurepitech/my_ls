@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>my_ls: the ls command in C, checked against GNU ls in your browser</title>
+    <meta name="description" content="my_ls, a rewrite of the Linux ls command in C with only the functions an Epitech subject allows, compiled to WebAssembly. Compare it, case by case, with the output of GNU ls." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="my_ls, in your browser" />
+    <meta property="og:description" content="The ls command rewritten in C, running in WebAssembly next to the output of GNU ls." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to the demo</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span class="brand__name">my_ls</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#rules">Rules</a>
+          <a href="#ls">What ls shows</a>
+          <a href="#demo">Try it</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quality">Tests</a>
+        </nav>
+        <ul class="topbar__links" aria-label="Elsewhere">
+          <li><a class="subject-link" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-1/B-PSU-100/My_ls/MyLs/my_ls.pdf" target="_blank" rel="noopener noreferrer" aria-label="The Epitech subject: PDF in Studio-17/Epitech-Subjects on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="subject-link__label">Subject</span></a></li>
+          <li><a class="icon-link" href="https://github.com/arthurepitech/my_ls" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/arthur-dossantos-tech/" target="_blank" rel="noopener noreferrer" aria-label="Arthur Dos Santos on LinkedIn (opens in a new tab)" title="Arthur Dos Santos on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="page">
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <p class="eyebrow">The ls command, rewritten in C, in your browser</p>
+            <h1 id="hero-title">my<span>_</span>ls</h1>
+            <p class="lede">
+              ls lists the files of a folder: their names, sizes, owners, permissions and
+              dates. my_ls is a rewrite of it in C, with only the nineteen functions the school's
+              subject allows, running on this page next to what the real GNU ls printed, so
+              that anyone can check, case by case, that both print the same thing.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#cases">Check every case</a>
+              <a class="button" href="#ls">What does ls show?</a>
+            </div>
+            <p class="hero__privacy">Folders you open are read in this tab and never uploaded.</p>
+          </div>
+          <section class="project-card" aria-label="About the project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek1</span></dd>
+              </div>
+              <div>
+                <dt>Year</dt>
+                <dd><span class="tag">2023</span></dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd><span class="tag">Solo</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">POSIX</span><span class="tag">Emscripten</span><span class="tag">WebAssembly</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">File systems</span><span class="tag">libc rules</span><span class="tag">Differential testing</span><span class="tag">Fuzzing</span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong>160/160</strong><span>cases identical to GNU ls 9.1, errors aside: they exit with 84, as the subject asks</span></li>
+          <li><strong>3,000</strong><span>random command lines compared with GNU ls</span></li>
+          <li>
+            <strong>6</strong><span>options of the subject, in any order; more in bonus/</span>
+            <span class="metrics__tags"><span class="tag">-a</span><span class="tag">-l</span><span class="tag">-R</span><span class="tag">-d</span><span class="tag">-r</span><span class="tag">-t</span></span>
+          </li>
+          <li><strong>34 KB</strong><span>of WebAssembly, no server needed</span></li>
+        </ul>
+
+        <section class="section" id="rules" aria-labelledby="rules-title">
+          <header class="section-head">
+            <p class="section-head__index">01</p>
+            <h2 id="rules-title">The subject's rules</h2>
+            <p>
+              The school's subject says what my_ls must do, and the only functions it may call:
+              no printf, no qsort, no string functions of the C library. Here are its rules, and
+              the proof, taken from the compiled programs on every push.
+            </p>
+          </header>
+          <div class="rules">
+            <article class="rules__card">
+              <h3>What the subject imposes</h3>
+              <dl class="rules__list">
+                <div>
+                  <dt>Program</dt>
+                  <dd class="rules__tags"><span class="tag">my_ls</span></dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd class="rules__tags"><span class="tag">C</span></dd>
+                </div>
+                <div>
+                  <dt>Makefile</dt>
+                  <dd class="rules__tags"><span class="tag">re</span><span class="tag">clean</span><span class="tag">fclean</span></dd>
+                </div>
+                <div>
+                  <dt>Options</dt>
+                  <dd><code>ls [-alRdrt] [FILE]</code>, in any order (<code>-l -t</code>, <code>-lRt</code>, <code>-lt -R -t</code>), with several files and folders.</dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>A message on the error output, then exit status 84 (0 when all went well).</dd>
+                </div>
+                <div>
+                  <dt>Bonuses</dt>
+                  <dd>Columns without <code>-l</code>, sorting, colours and other options such as <code>-uFgf</code>, in a <code>bonus/</code> directory. Here, <code>bonus/my_ls</code> adds <code>-A -C -m -h -g -1</code>, with <code>-w</code> and <code>-T</code> for the columns.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="rules__card">
+              <h3>Authorized functions</h3>
+              <blockquote class="rules__quote">
+                <p>The only system calls allowed are the following ones: opendir, readdir, closedir, stat, lstat, write, getpwuid, getgrgid, time, ctime, readlink, va_start, va_arg, va_end, malloc, free, perror, strerror, exit.</p>
+              </blockquote>
+              <p>
+                The rest is written in the project: an output buffer flushed with
+                <code>write</code>, a merge sort, the string and number helpers, the dates cut out
+                of <code>ctime</code>. errno may be read, since perror and strerror report it. The
+                check accepts these, and nothing else:
+              </p>
+              <div id="subject-allowed"></div>
+              <p class="rules__card-note">
+                The list is kept in <code>subject/allowed-functions.txt</code>; CI compares it with
+                what <code>nm -u</code> finds in <code>my_ls</code> and <code>bonus/my_ls</code>.
+              </p>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Checked on every push</h3>
+              <p class="rules__intro">
+                CI builds the two programs for x86-64 Linux with the project's Makefiles, in the
+                pinned Debian image of the tests, then lists the functions they import from the C
+                library.
+              </p>
+              <div id="subject-check"><p class="check__pending">Reading the recording of the check…</p></div>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Where it differs from GNU, on purpose</h3>
+              <ul class="rules__differences">
+                <li>Errors exit with 84, where GNU ls returns 1 or 2. Every comparison with GNU expects 84.</li>
+                <li>Messages start with the program's name, <code>my_ls:</code> instead of <code>ls:</code>. The comparison allows it.</li>
+                <li>One entry per line, even on a terminal: no authorized function can tell a terminal, and columns are a bonus. GNU ls prints the same when piped, so the comparisons run it piped; <code>bonus/my_ls -C</code> lists in columns.</li>
+                <li>On this page, Emscripten compiles the same C files. Its C library has no user database and words some errors its own way: a small layer gives it the owners' names, glibc's messages, time zones and the clock of the samples. The check above is on the native Linux programs.</li>
+              </ul>
+              <div class="rules__source">
+                <a class="button" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-1/B-PSU-100/My_ls/MyLs/my_ls.pdf" target="_blank" rel="noopener noreferrer">Read the subject</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="ls" aria-labelledby="ls-title">
+          <header class="section-head">
+            <p class="section-head__index">02</p>
+            <h2 id="ls-title">What ls shows</h2>
+            <p>
+              A folder holds names. ls lists them, sorted, and with <code>-l</code> it prints one
+              line per file with everything the system keeps about it. Programmers use it all
+              day, scripts read its output, and it has to be exact.
+            </p>
+          </header>
+          <div class="anatomy-grid">
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">ls -l</code>
+                <h3>One line per file, eight columns</h3>
+              </header>
+              <pre class="snippet" tabindex="0" aria-label="Example: ls -l in samples/basics"><code><span class="t-prompt">$</span> ls -l
+<span class="t-dim">total 64</span>
+<span class="t-mode">-rw-r--r--</span> <span class="t-dim">1</span> <span class="t-owner">bob</span> <span class="t-owner">ops</span>  <span class="t-size">1200</span> <span class="t-dim">Jun 13 12:00</span> <span class="t-name">README.md</span>
+<span class="t-mode">drwxr-xr-x</span> <span class="t-dim">3</span> <span class="t-owner">bob</span> <span class="t-owner">ops</span>   <span class="t-size">100</span> <span class="t-dim">Jun 14 06:00</span> <span class="t-name t-name--dir">src</span>
+<span class="t-mode">lrwxrwxrwx</span> <span class="t-dim">1</span> <span class="t-owner">bob</span> <span class="t-owner">ops</span>    <span class="t-size">10</span> <span class="t-dim">Jun 15 08:00</span> <span class="t-name t-name--link">to_target</span> <span class="t-dim">-&gt;</span> <span class="t-target">target.txt</span></code></pre>
+              <ol class="columns-legend" aria-label="The columns, from left to right">
+                <li><code class="t-mode">d</code><strong>Type</strong><span><code>-</code> a file, <code>d</code> a folder, <code>l</code> a link to another path.</span></li>
+                <li><code class="t-mode">rwxr-xr-x</code><strong>Permissions</strong><span>Three letters for the owner, then the group, then everyone else: read, write, execute (or go through, for a folder).</span></li>
+                <li><code class="t-dim">3</code><strong>Links</strong><span>How many names point to it. A folder counts itself, its parent's entry, and each subfolder.</span></li>
+                <li><code class="t-owner">bob ops</code><strong>Owner, group</strong><span>The user it belongs to, and its group. A number when the system has no name for it.</span></li>
+                <li><code class="t-size">1200</code><strong>Size</strong><span>In bytes, or like 1.2K with <code>-h</code>. For a link, the length of its target.</span></li>
+                <li><code class="t-dim">Jun 13 12:00</code><strong>Date</strong><span>The last change. The time when it is less than six months old, the year otherwise, or in the future.</span></li>
+                <li><code class="t-name">README.md</code><strong>Name</strong><span>Then, for a link, an arrow and where it points.</span></li>
+              </ol>
+            </article>
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">options</code>
+                <h3>What to list, in what order</h3>
+              </header>
+              <ul class="option-list">
+                <li><span class="option-list__keys"><code>-a</code></span><span>also the hidden names, those starting with a dot</span></li>
+                <li><span class="option-list__keys"><code>-l</code></span><span>the details above, one line per file</span></li>
+                <li><span class="option-list__keys"><code>-R</code></span><span>every folder below, one after the other</span></li>
+                <li><span class="option-list__keys"><code>-d</code></span><span>a folder itself, not what is inside</span></li>
+                <li><span class="option-list__keys"><code>-r</code></span><span>the reverse order</span></li>
+                <li><span class="option-list__keys"><code>-t</code></span><span>newest first, instead of by name</span></li>
+              </ul>
+              <p>
+                These six are the subject's. The bonus, <code>bonus/my_ls</code>, adds
+                <code>-A</code> (hidden names without <code>.</code> and <code>..</code>),
+                <code>-h</code> (sizes like 1.5K), <code>-C</code> and <code>-m</code> (columns
+                and commas), <code>-g</code> (no owner) and <code>-1</code>.
+              </p>
+              <div class="tool-card__uses">
+                <h4>Same rules as GNU ls</h4>
+                <ul class="tags">
+                  <li class="tag">C locale sorting</li>
+                  <li class="tag">Six month dates</li>
+                  <li class="tag">getopt messages</li>
+                  <li class="tag">Quoted errors</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="demo" aria-labelledby="demo-title">
+          <header class="section-head">
+            <p class="section-head__index">03</p>
+            <h2 id="demo-title">Try it</h2>
+            <p>
+              Every command runs the real C program, compiled to WebAssembly, in this tab, on
+              sample folders rebuilt with the exact sizes, owners, permissions and dates GNU ls
+              saw. Start with the four steps, check every recorded case, or type your own.
+            </p>
+          </header>
+          <div id="app" class="workspace" aria-busy="true">
+            <p class="loading">Loading my_ls…</p>
+          </div>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <p class="section-head__index">04</p>
+            <h2 id="arch-title">Architecture</h2>
+            <p>
+              One set of C sources builds the two Linux binaries and the two WebAssembly modules
+              of this page. The reference outputs come from GNU ls, run once in a pinned Debian
+              image on folders built the same way every time.
+            </p>
+          </header>
+          <ol class="arch">
+            <li class="arch__col">
+              <h3 class="arch__label">my_ls, in C</h3>
+              <div class="arch__box arch__box--accent"><strong>options, listing</strong><span>The command line read like getopt_long; operands, folders and recursion in the order of GNU ls.</span></div>
+              <div class="arch__box"><strong>long_format, time_format</strong><span>Column widths, modes, devices, and dates cut out of ctime.</span></div>
+              <div class="arch__box"><strong>output, text, sort</strong><span>What the C library would give, rewritten: a buffer written with write, string helpers, a merge sort.</span></div>
+              <div class="arch__box"><strong>bonus/</strong><span>-A -C -m -h -g -1 -w -T, in place of src/variant.c, which adds nothing.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Reference</h3>
+              <div class="arch__box"><strong>GNU ls 9.1</strong><span>Debian bookworm pinned by digest, nine folders built in a tmpfs, the clock frozen, run as a plain user.</span></div>
+              <div class="arch__box"><strong>golden outputs</strong><span>160 recorded outputs, and the metadata of every file they were taken from.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Builds</h3>
+              <div class="arch__box"><strong>gcc → my_ls, bonus/my_ls</strong><span>Linux binaries whose imports CI checks; also built with AddressSanitizer and UBSan, and run under valgrind.</span></div>
+              <div class="arch__box"><strong>Emscripten → .wasm</strong><span>The same C, 34 and 38 KB, with a small platform layer: user names, glibc's messages, time zones, the clock.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">This page</h3>
+              <div class="arch__box"><strong>In memory folders</strong><span>Rebuilt from the recorded metadata, with Linux permissions for the same user.</span></div>
+              <div class="arch__box"><strong>Comparison</strong><span>A fresh instance per command; outputs compared byte for byte with GNU's.</span></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <p class="section-head__index">05</p>
+            <h2 id="quality-title">Tested against the real thing</h2>
+            <p>Every test compares with GNU ls or checks memory, and the continuous integration runs them all on each push.</p>
+          </header>
+          <ul class="quality">
+            <li class="quality__item"><strong>160</strong><h3>Golden cases</h3><p>Byte for byte against GNU ls 9.1: sorting, dates, permissions, links, devices, odd names, errors, the subject's examples, the bonus.</p></li>
+            <li class="quality__item"><strong>3,000</strong><h3>Random command lines</h3><p>Mixes of options, mistakes, names and widths, run by GNU ls and my_ls side by side, under AddressSanitizer and UBSan.</p></li>
+            <li class="quality__item"><strong>0</strong><h3>Memory errors or leaks</h3><p>Every case runs under valgrind as well, with any leak counted as a failure.</p></li>
+            <li class="quality__item"><strong>54 + 247</strong><h3>Unit and web tests</h3><p>Criterion for each C module; Vitest runs the WebAssembly build on all 160 cases; Playwright drives this page on desktop and mobile, under the production CSP.</p></li>
+          </ul>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <header class="section-head">
+            <p class="section-head__index">06</p>
+            <h2 id="notes-title">Design notes</h2>
+            <p>Three choices that shape the project.</p>
+          </header>
+          <div class="notes">
+            <article>
+              <h3>Same bytes, with nineteen functions</h3>
+              <p>
+                Column widths shared by a whole listing, the date rule to the second, a link to a
+                folder, quoted errors: my_ls follows GNU ls 9.1 on each, without printf, qsort or
+                memcpy. Entries are allocated one by one and only pointers move, so the compiler
+                never calls memcpy behind the code's back.
+              </p>
+            </article>
+            <article>
+              <h3>A reference that never drifts</h3>
+              <p>
+                The folders are rebuilt from a script in a tmpfs, inside a pinned image, with the
+                clock frozen: the recorded outputs stay true, and the tests refuse to compare
+                anything if the folders ever change.
+              </p>
+            </article>
+            <article>
+              <h3>The same folders in the browser</h3>
+              <p>
+                Each file of the in memory folders reports the size, owner, mode and date
+                recorded on Linux. What Emscripten does differently is handled around my_ls,
+                never inside it: the C code stays plain POSIX.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Epitech project (2023). Designed and built by Arthur Dos Santos.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+          <a href="./third-party.html">Third-party software</a>
+        </nav>
+      </footer>
+    </div>
+    <div class="drop-overlay" aria-hidden="true"><p>Drop a folder to list it</p></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

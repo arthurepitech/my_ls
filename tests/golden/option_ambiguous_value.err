@@ -1,0 +1,2 @@
+ls: option '--h=3' is ambiguous; possibilities: '--human-readable' '--hide-control-chars' '--hide' '--hyperlink' '--help'
+Try 'ls --help' for more information.
