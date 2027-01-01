@@ -1,7 +1,7 @@
 # The reference environment of the tests: GNU ls from coreutils 9.1 (Debian bookworm,
 # pinned by digest), the users and groups that own the sample trees, and the tools that
 # build and check my_ls. See tests/README.md.
-FROM debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+FROM debian:bookworm@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
 
 RUN apt-get update -qq \
     && apt-get install -y -qq --no-install-recommends \
